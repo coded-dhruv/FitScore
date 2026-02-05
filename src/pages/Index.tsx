@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Sparkles, ArrowRight, RotateCcw, AlertCircle } from 'lucide-react';
+import { ArrowRight, RotateCcw, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Alert, AlertDescription } from '@/components/ui/alert';
@@ -67,13 +67,10 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
       <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-accent to-accent/60 flex items-center justify-center shadow-glow">
-              <Sparkles className="w-5 h-5 text-accent-foreground" />
-            </div>
+            <img src="/logo.png" alt="FitScore" className="w-10 h-10 object-contain" />
             <div>
               <h1 className="text-xl font-bold">FitScore</h1>
               <p className="text-xs text-muted-foreground">Company-Specific Resume Analyzer</p>
@@ -89,12 +86,10 @@ const Index = () => {
       </header>
 
       <main className="container mx-auto px-4 py-8">
-        {/* Loading State */}
         {(isParsing || isAnalyzing) && (
           <AnalysisLoader status={isParsing ? 'parsing' : 'analyzing'} />
         )}
 
-        {/* Error State */}
         {analysisError && analysisStatus === 'error' && (
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -108,16 +103,13 @@ const Index = () => {
           </motion.div>
         )}
 
-        {/* Main Content */}
         {!isParsing && !isAnalyzing && (
           <div className="grid lg:grid-cols-2 gap-8">
-            {/* Left Panel - Input */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               className="space-y-6"
             >
-              {/* Resume Upload */}
               <Card className="p-6">
                 <div className="mb-4">
                   <h2 className="text-lg font-semibold mb-1">Your Resume</h2>
@@ -128,7 +120,6 @@ const Index = () => {
                 <ResumeUploader />
               </Card>
 
-              {/* Resume Preview */}
               {parsedResume && (
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
@@ -148,7 +139,6 @@ const Index = () => {
                 </motion.div>
               )}
 
-              {/* Job Target */}
               {parsedResume && (
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
@@ -167,7 +157,8 @@ const Index = () => {
                 </motion.div>
               )}
 
-              {/* Analyze Button */}
+
+
               {parsedResume && !analysisResult && (
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
@@ -180,7 +171,7 @@ const Index = () => {
                     onClick={handleAnalyze}
                     disabled={!canAnalyze || isAnalyzing}
                   >
-                    <Sparkles className="w-5 h-5" />
+                    <img src="/logo.png" alt="Analyze" className="w-5 h-5 object-contain" />
                     Analyze Resume Fit
                     <ArrowRight className="w-5 h-5" />
                   </Button>
@@ -192,7 +183,6 @@ const Index = () => {
                 </motion.div>
               )}
 
-              {/* Reanalyze Button */}
               {analysisResult && (
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
@@ -211,7 +201,8 @@ const Index = () => {
               )}
             </motion.div>
 
-            {/* Right Panel - Results */}
+
+
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -225,7 +216,7 @@ const Index = () => {
                 <Card className="p-8 h-[500px] flex items-center justify-center">
                   <div className="text-center">
                     <div className="w-16 h-16 rounded-full bg-secondary/50 flex items-center justify-center mx-auto mb-4">
-                      <Sparkles className="w-8 h-8 text-muted-foreground/50" />
+                      <img src="/logo.png" alt="Results" className="w-8 h-8 opacity-50 object-contain" />
                     </div>
                     <h3 className="font-semibold text-lg mb-2">Analysis Results</h3>
                     <p className="text-sm text-muted-foreground max-w-sm">
@@ -240,7 +231,6 @@ const Index = () => {
         )}
       </main>
 
-      {/* Footer */}
       <footer className="border-t border-border mt-16 py-8">
         <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">
           <p>FitScore — Company-Specific Resume Analyzer</p>

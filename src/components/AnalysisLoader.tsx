@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Loader2, Sparkles, FileSearch, Brain } from 'lucide-react';
+import { Loader2, FileSearch, Brain } from 'lucide-react';
 
 interface AnalysisLoaderProps {
   status: 'parsing' | 'analyzing';
@@ -33,7 +33,7 @@ export function AnalysisLoader({ status }: AnalysisLoaderProps) {
           className="absolute inset-0 rounded-full bg-accent/20 blur-xl"
         />
         <div className="relative w-20 h-20 rounded-full bg-gradient-to-br from-accent to-accent/60 flex items-center justify-center shadow-glow">
-          <Sparkles className="w-10 h-10 text-accent-foreground" />
+          <img src="/logo.png" alt="Loading" className="w-10 h-10 object-contain" />
         </div>
         <motion.div
           animate={{ rotate: 360 }}

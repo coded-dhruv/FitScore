@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Building2, Briefcase, FileText, ChevronDown, Sparkles } from 'lucide-react';
+import { Building2, Briefcase, FileText, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -43,7 +43,6 @@ export function JobSelector() {
       animate={{ opacity: 1, y: 0 }}
       className="space-y-6"
     >
-      {/* Company Selection */}
       <div className="space-y-3">
         <Label className="flex items-center gap-2">
           <Building2 className="w-4 h-4 text-accent" />
@@ -77,7 +76,7 @@ export function JobSelector() {
             ))}
           </SelectContent>
         </Select>
-        
+
         {jobTarget.company && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
@@ -93,7 +92,6 @@ export function JobSelector() {
         )}
       </div>
 
-      {/* Role Name */}
       <div className="space-y-3">
         <Label className="flex items-center gap-2">
           <Briefcase className="w-4 h-4 text-accent" />
@@ -106,7 +104,8 @@ export function JobSelector() {
         />
       </div>
 
-      {/* Job Description */}
+
+
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <Label className="flex items-center gap-2">
@@ -116,7 +115,7 @@ export function JobSelector() {
           <Collapsible open={showSamples} onOpenChange={setShowSamples}>
             <CollapsibleTrigger asChild>
               <Button variant="ghost" size="sm" className="h-7 text-xs gap-1">
-                <Sparkles className="w-3 h-3" />
+                <img src="/logo.png" alt="Sample" className="w-3 h-3 object-contain" />
                 Use Sample
                 <ChevronDown className={`w-3 h-3 transition-transform ${showSamples ? 'rotate-180' : ''}`} />
               </Button>
@@ -148,7 +147,7 @@ export function JobSelector() {
           The more detailed the job description, the better the analysis
         </p>
       </div>
-    </motion.div>
+    </motion.div >
   );
 }
 

@@ -2,72 +2,61 @@
 @tailwind components;
 @tailwind utilities;
 
-/* FitScore Design System - Professional Resume Analyzer */
-
 @layer base {
   :root {
-    /* Core palette - Deep slate professional */
-    --background: 210 20% 98%;
-    --foreground: 222 47% 11%;
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
 
-    /* Primary - Deep slate blue */
-    --primary: 222 47% 11%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222 47% 11%;
 
-    /* Secondary - Cool gray */
-    --secondary: 215 20% 95%;
-    --secondary-foreground: 222 47% 11%;
+    --secondary: 222 47% 15%;
+    --secondary-foreground: 210 40% 98%;
 
-    /* Muted */
-    --muted: 215 20% 95%;
-    --muted-foreground: 215 16% 47%;
+    --muted: 222 47% 15%;
+    --muted-foreground: 215 20% 65%;
 
-    /* Accent - Vibrant teal */
     --accent: 168 76% 42%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 210 40% 98%;
 
-    --border: 215 20% 90%;
-    --input: 215 20% 90%;
+    --border: 222 47% 18%;
+    --input: 222 47% 18%;
     --ring: 168 76% 42%;
 
     --radius: 0.75rem;
 
-    /* Extended palette for scores */
     --success: 158 64% 42%;
     --success-foreground: 0 0% 100%;
-    
+
     --warning: 38 92% 50%;
     --warning-foreground: 0 0% 100%;
-    
+
     --danger: 0 84% 60%;
     --danger-foreground: 0 0% 100%;
 
-    /* Score gradients */
     --gradient-excellent: linear-gradient(135deg, hsl(158 64% 42%) 0%, hsl(168 76% 42%) 100%);
     --gradient-good: linear-gradient(135deg, hsl(168 76% 42%) 0%, hsl(180 60% 50%) 100%);
     --gradient-fair: linear-gradient(135deg, hsl(38 92% 50%) 0%, hsl(48 96% 53%) 100%);
     --gradient-poor: linear-gradient(135deg, hsl(0 84% 60%) 0%, hsl(15 87% 55%) 100%);
-    
-    /* Sidebar */
-    --sidebar-background: 222 47% 11%;
+
+    --sidebar-background: 222 47% 6%;
     --sidebar-foreground: 210 40% 98%;
     --sidebar-primary: 168 76% 42%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 222 47% 18%;
+    --sidebar-accent: 222 47% 12%;
     --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 222 47% 18%;
+    --sidebar-border: 222 47% 15%;
     --sidebar-ring: 168 76% 42%;
 
-    /* Shadows */
     --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
     --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
     --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
@@ -124,28 +113,26 @@
     @apply bg-background text-foreground antialiased;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
+}
 
-  /* Custom scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
 
-  ::-webkit-scrollbar-track {
-    @apply bg-secondary;
-  }
+::-webkit-scrollbar-track {
+  @apply bg-secondary;
+}
 
-  ::-webkit-scrollbar-thumb {
-    @apply bg-muted-foreground/30 rounded-full;
-  }
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/30 rounded-full;
+}
 
-  ::-webkit-scrollbar-thumb:hover {
-    @apply bg-muted-foreground/50;
-  }
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/50;
 }
 
 @layer components {
-  /* Score badge variants */
   .score-excellent {
     background: var(--gradient-excellent);
     @apply text-white;
@@ -166,32 +153,31 @@
     @apply text-white;
   }
 
-  /* Glass card effect */
   .glass-card {
     @apply bg-card/80 backdrop-blur-md border border-border/50;
   }
 
-  /* Gradient text */
   .gradient-text {
     @apply bg-clip-text text-transparent;
     background-image: linear-gradient(135deg, hsl(168 76% 42%) 0%, hsl(180 60% 50%) 100%);
   }
 
-  /* Pulse animation for loading */
   .pulse-glow {
     animation: pulse-glow 2s ease-in-out infinite;
   }
 
   @keyframes pulse-glow {
-    0%, 100% {
+
+    0%,
+    100% {
       box-shadow: 0 0 20px -5px hsl(168 76% 42% / 0.4);
     }
+
     50% {
       box-shadow: 0 0 40px -5px hsl(168 76% 42% / 0.6);
     }
   }
 
-  /* Progress bar animation */
   .animate-progress {
     animation: progress 1.5s ease-out forwards;
   }
@@ -202,7 +188,6 @@
     }
   }
 
-  /* Fade in animation */
   .animate-fade-in {
     animation: fade-in 0.5s ease-out forwards;
   }
@@ -212,30 +197,47 @@
       opacity: 0;
       transform: translateY(10px);
     }
+
     to {
       opacity: 1;
       transform: translateY(0);
     }
   }
 
-  /* Stagger children animation */
-  .stagger-children > * {
+  .stagger-children>* {
     @apply animate-fade-in;
   }
 
-  .stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
-  .stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
-  .stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
-  .stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
-  .stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
-  .stagger-children > *:nth-child(6) { animation-delay: 0.6s; }
+  .stagger-children>*:nth-child(1) {
+    animation-delay: 0.1s;
+  }
+
+  .stagger-children>*:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .stagger-children>*:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+
+  .stagger-children>*:nth-child(4) {
+    animation-delay: 0.4s;
+  }
+
+  .stagger-children>*:nth-child(5) {
+    animation-delay: 0.5s;
+  }
+
+  .stagger-children>*:nth-child(6) {
+    animation-delay: 0.6s;
+  }
 }
 
 @layer utilities {
-  /* Hide scrollbar utility */
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
