@@ -1,23 +1,32 @@
 import * as pdfjsLib from 'pdfjs-dist';
-import mammoth from 'mammoth';
 import type { ParsedResume, ExperienceItem, EducationItem, ProjectItem } from '@/types';
 
-// Configure PDF.js worker
-pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.js`;
+// Configure PDF.js worker for v3.x
+pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
 
 export async function parseResumeFile(file: File): Promise<ParsedResume> {
   const fileType = file.type;
+  const fileName = file.name.toLowerCase();
   let rawText = '';
 
-  if (fileType === 'application/pdf') {
+  if (fileType === 'application/pdf' || fileName.endsWith('.pdf')) {
     rawText = await parsePDF(file);
   } else if (
     fileType === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' ||
-    fileType === 'application/msword'
+    fileName.endsWith('.docx')
   ) {
     rawText = await parseDOCX(file);
+  } else if (fileType === 'application/msword' || fileName.endsWith('.doc')) {
+    // .doc files are harder to parse in browser, try as text
+    rawText = await parseAsText(file);
+  } else if (fileType === 'text/plain' || fileName.endsWith('.txt')) {
+    rawText = await parseAsText(file);
   } else {
-    throw new Error('Unsupported file format. Please upload a PDF or DOCX file.');
+    throw new Error('Unsupported file format. Please upload a PDF, DOCX, or TXT file.');
+  }
+
+  if (!rawText || rawText.trim().length < 50) {
+    throw new Error('Could not extract text from file. Please ensure the file contains readable text.');
   }
 
   // Extract structured data from raw text
@@ -56,9 +65,57 @@ async function parsePDF(file: File): Promise<string> {
 }
 
 async function parseDOCX(file: File): Promise<string> {
+  // DOCX files are ZIP archives with XML content
+  // We'll extract the text from the document.xml file
   const arrayBuffer = await file.arrayBuffer();
-  const result = await mammoth.extractRawText({ arrayBuffer });
-  return result.value.trim();
+  
+  try {
+    // Use JSZip-like approach to extract XML from DOCX
+    const { unzipSync, strFromU8 } = await import('fflate');
+    
+    const data = new Uint8Array(arrayBuffer);
+    const unzipped = unzipSync(data);
+    
+    // Get the main document content
+    const documentXml = unzipped['word/document.xml'];
+    if (!documentXml) {
+      throw new Error('Invalid DOCX file structure');
+    }
+    
+    const xmlString = strFromU8(documentXml);
+    
+    // Parse XML and extract text
+    const parser = new DOMParser();
+    const xmlDoc = parser.parseFromString(xmlString, 'text/xml');
+    
+    // Extract all text content from <w:t> tags
+    const textNodes = xmlDoc.getElementsByTagName('w:t');
+    const texts: string[] = [];
+    
+    for (let i = 0; i < textNodes.length; i++) {
+      const text = textNodes[i].textContent;
+      if (text) texts.push(text);
+    }
+    
+    // Join with spaces and clean up
+    return texts.join(' ').replace(/\s+/g, ' ').trim();
+  } catch (error) {
+    console.error('DOCX parsing error:', error);
+    // Fallback: try reading as text
+    return parseAsText(file);
+  }
+}
+
+async function parseAsText(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const text = reader.result as string;
+      resolve(text);
+    };
+    reader.onerror = () => reject(new Error('Failed to read file'));
+    reader.readAsText(file);
+  });
 }
 
 // Simple heuristic-based extraction functions
